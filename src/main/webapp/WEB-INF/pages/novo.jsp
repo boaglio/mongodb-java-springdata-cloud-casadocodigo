@@ -25,7 +25,7 @@
  <c:otherwise>
 
   <div class="alert alert-success" role="alert">Novo seriado</div>
-   <form:form method="post" commandName="seriado" action="adicionar" >
+   <form:form method="post" modelAttribute="seriado" action="adicionar" >
 
    <p>
     <div class="input-group">

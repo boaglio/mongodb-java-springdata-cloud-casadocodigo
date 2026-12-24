@@ -1,1 +1,1 @@
-mvn clean install tomcat7:run
+mvn clean package cargo:run
