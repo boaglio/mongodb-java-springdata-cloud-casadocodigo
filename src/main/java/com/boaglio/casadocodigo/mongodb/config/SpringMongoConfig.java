@@ -1,18 +1,16 @@
 package com.boaglio.casadocodigo.mongodb.config;
 
-import java.util.Arrays;
+import java.util.List;
 
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.mongodb.config.AbstractMongoConfiguration;
+import org.springframework.data.mongodb.config.AbstractMongoClientConfiguration;
 
-import com.mongodb.Mongo;
-import com.mongodb.MongoClient;
+import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoCredential;
 import com.mongodb.ServerAddress;
 
 @Configuration
-public class SpringMongoConfig extends AbstractMongoConfiguration {
+public class SpringMongoConfig extends AbstractMongoClientConfiguration {
 
 	private String host;
 	private int port;
@@ -47,19 +45,11 @@ public class SpringMongoConfig extends AbstractMongoConfiguration {
 	}
 
 	@Override
-	@Bean
-	public Mongo mongo() throws Exception {
-
-		MongoCredential credential = null;
-		MongoClient mongoClient = null;
-
+	protected void configureClientSettings(MongoClientSettings.Builder builder) {
+		builder.applyToClusterSettings(cluster -> cluster.hosts(List.of(new ServerAddress(host,port))));
 		if (user != null) {
-			credential = MongoCredential.createMongoCRCredential(user,db,password.toCharArray());
-			mongoClient = new MongoClient(new ServerAddress(host,port),Arrays.asList(credential));
-		} else {
-			mongoClient = new MongoClient(new ServerAddress(host,port));
+			builder.credential(MongoCredential.createCredential(user,db,password.toCharArray()));
 		}
-
-		return mongoClient;
 	}
+
 }
